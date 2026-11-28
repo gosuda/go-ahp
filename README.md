@@ -219,6 +219,14 @@ The host calls the methods for one session in the order it accepted the actions,
 
 For actions outside a turn, such as a new session title, call `Host.Dispatch(channel, action)`. It returns the action's `serverSeq`. If the action does not change state, it returns `host.ErrNoEffect` and the host does not broadcast the action.
 
+### Add sessions that the backend runs
+
+An agent host often runs sessions that no AHP client created, for example sessions that a terminal or another front-end started. Call `Host.AddSession(host.OwnedSession{...})` to show such a session to clients. The session is ready at once, and the call returns the URI of its default chat. The host does not call `CreateSession` for it.
+
+To report a turn that the agent started on its own, dispatch `chat/turnStarted` on the chat with `Host.Dispatch`. The host does not call `StartTurn` for that turn. A turn that a client starts on the session still goes to `StartTurn`.
+
+When the session ends in the backend, call `Host.RemoveSession(uri)`. Clients get `root/sessionRemoved`, and the host does not call `DisposeSession`.
+
 ### Configure the host
 
 Every `host.Config` field except `Backend` is optional. A zero value takes the default.

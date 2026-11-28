@@ -395,22 +395,8 @@ func (h *Host) cmdDisposeSession(c *conn, raw json.RawMessage) (any, error) {
 	if !ok {
 		return nil, notFound(p.Channel)
 	}
-	for _, uri := range sessionChats(se) {
-		if ce, ok := h.chats[uri]; ok {
-			h.dropChat(ce)
-		}
-	}
-	delete(h.sessions, se.uri)
-	for sub := range se.subs {
-		delete(sub.subs, se.uri)
-	}
-	for _, rec := range h.clients {
-		rec.cancelGrace(se.uri)
-	}
-	h.notifyRoot("root/sessionRemoved", ahptypes.SessionRemovedParams{Channel: RootURI, Session: se.uri})
-	h.commitInternal(RootURI, ahptypes.StateAction{Value: &ahptypes.RootActiveSessionsChangedAction{ActiveSessions: int64(len(h.sessions))}})
+	h.removeSessionLocked(se)
 	h.enqueue(se.queue, func() { h.backend.DisposeSession(context.WithoutCancel(se.ctx), se.uri) })
-	se.cancel()
 	return nil, nil
 }
 
