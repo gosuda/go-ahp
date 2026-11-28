@@ -52,7 +52,7 @@ http.ListenAndServe("127.0.0.1:8787", nil)
 
 ## Status
 
-go-ahp is early. There is no tagged release yet, and the Go API can change before v1.0.0. It implements AHP 1.1.0 (spec tag `spec/v1.1.0`, official Go client v1.1.0).
+go-ahp is early. The first release is v0.1.0, and the Go API can change before v1.0.0. It implements AHP 1.1.0 (spec tag `spec/v1.1.0`, official Go client v1.1.0).
 
 | Area | State |
 |---|---|
