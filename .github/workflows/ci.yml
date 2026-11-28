@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
 
 permissions:
   contents: read
@@ -19,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [depot-ubuntu-24.04, depot-macos-latest]
         go: ["1.25.x", "stable"]
     env:
       GOTOOLCHAIN: local
@@ -34,7 +35,7 @@ jobs:
         run: go test -race -shuffle=on -count=1 ./...
 
   quality:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     env:
       GOTOOLCHAIN: local
     steps:
