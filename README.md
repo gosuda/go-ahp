@@ -6,7 +6,7 @@
 
 Multi-client state sync, replay, and reconnect for agent hosts.
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg?style=flat)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=flat)](LICENSE)
 [![CI status](https://github.com/gosuda/go-ahp/actions/workflows/ci.yml/badge.svg)](https://github.com/gosuda/go-ahp/actions/workflows/ci.yml)
 [![Go Reference](https://pkg.go.dev/badge/github.com/gosuda/go-ahp.svg)](https://pkg.go.dev/github.com/gosuda/go-ahp)
 [![Go version](https://img.shields.io/github/go-mod/go-version/gosuda/go-ahp?style=flat)](go.mod)
@@ -364,7 +364,7 @@ The host keeps each session's chat catalog and `inputNeeded` list in sync with i
 ## Compatibility
 
 - Protocol: AHP 1.1.0. The host negotiates any offered 1.x version and 0.9.x through `ahptypes.NegotiateProtocolVersion`, and it always sends the 1.1.0 message set.
-- Official code: go-ahp reuses the official AHP Go client module [`github.com/microsoft/agent-host-protocol/clients/go`](https://github.com/microsoft/agent-host-protocol/tree/main/clients/go) v1.1.0. The wire types come from its `ahptypes` package, which is generated from the specification schema. State changes go through its `ahp` reducers, which upstream tests against the shared cross-language reducer cases. go-ahp reuses them so the host computes exactly what conforming clients compute. That module uses the MIT license, which permits use in this Apache-2.0 project.
+- Official code: go-ahp reuses the official AHP Go client module [`github.com/microsoft/agent-host-protocol/clients/go`](https://github.com/microsoft/agent-host-protocol/tree/main/clients/go) v1.1.0. The wire types come from its `ahptypes` package, which is generated from the specification schema. State changes go through its `ahp` reducers, which upstream tests against the shared cross-language reducer cases. go-ahp reuses them so the host computes exactly what conforming clients compute. That module uses the MIT license, the same license as go-ahp.
 - Wire format: required arrays encode as `[]`, never `null`. The host rejects JSON-RPC batch arrays. A binary WebSocket frame closes the connection, because AHP messages are text.
 - JavaScript clients: `serverSeq` stays within the exact integer range of a JavaScript number.
 - Go: 1.25 or later.
@@ -399,6 +399,6 @@ Open an issue or a pull request on [GitHub](https://github.com/gosuda/go-ahp). U
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
 
-The official AHP Go client, which go-ahp depends on, uses the MIT license.
+go-ahp uses the same license as the official AHP Go client, which it depends on.
