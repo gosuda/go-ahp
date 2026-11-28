@@ -12,7 +12,9 @@
 package reducer
 
 import (
+	"encoding/json"
 	"fmt"
+	"reflect"
 	"strings"
 	"time"
 
@@ -181,6 +183,26 @@ func NormalizeSession(s *ahptypes.SessionState) {
 	if s.Chats == nil {
 		s.Chats = []ahptypes.ChatSummary{}
 	}
+}
+
+// ActionOf wraps a pointer to an action struct, such as
+// *ahptypes.ChatDeltaAction, in a StateAction. It fills an empty Type field.
+// The result is a decoded copy of v.
+func ActionOf(v any) (ahptypes.StateAction, error) {
+	want, ok := typeByGo[reflect.TypeOf(v)]
+	if !ok {
+		return ahptypes.StateAction{}, fmt.Errorf("%T is not an action struct", v)
+	}
+	if f := reflect.ValueOf(v).Elem().FieldByName("Type"); f.String() == "" {
+		f.SetString(string(want))
+	}
+	b, err := json.Marshal(v)
+	if err != nil {
+		return ahptypes.StateAction{}, err
+	}
+	var a ahptypes.StateAction
+	err = json.Unmarshal(b, &a)
+	return a, err
 }
 
 // NormalizeAction replaces nil required arrays inside an action with empty
