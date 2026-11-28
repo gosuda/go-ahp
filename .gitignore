@@ -1,0 +1,13 @@
+# Binaries
+/ahp-echo
+*.exe
+*.test
+
+# Coverage and profiles
+*.out
+*.prof
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
